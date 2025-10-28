@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎲 Inspiration Dice</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #111;
+      color: red;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 2.5em;
+    }
+    .result {
+      margin-top: 30px;
+      font-size: 1.5em;
+      background: #222;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 1em;
+      border: none;
+      border-radius: 5px;
+      background: #ff4d4d;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #e03a3a;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎲 Inspiration Dice</h1>
+  <p>Click below to roll a random creative writing prompt:</p>
+  <button onclick="rollDice()">Roll the Dice</button>
+
+  <div class="result" id="result">
+    Your prompt will appear here...
+  </div>
+
+  <script>
+    const characters = [
+      "a time-traveling chef",
+      "an alien archaeologist",
+      "a ghost who hates haunting",
+      "a robot learning emotions",
+      "a detective like deedas",
+      "a bard who tells only lies",
+    ];
+
+    const settings = [
+      "in a floating city above Venus",
+      "inside a dream that won't end",
+      "during a galactic cooking contest",
+      "in a library older than time",
+      "in a video game they can't escape",
+      "underwater in a glass dome",
+    ];
+
+    const twists = [
+      "but they can't speak out loud",
+      "and they're being hunted by their future self",
+      "but time is running backward",
+      "and everything they touch turns invisible",
+      "but they're slowly forgetting why they're there",
+      "and no one believes they exist",
+    ];
+
+    function rollDice() {
+      const c = characters[Math.floor(Math.random() * characters.length)];
+      const s = settings[Math.floor(Math.random() * settings.length)];
+      const t = twists[Math.floor(Math.random() * twists.length)];
+
+      const result = `🧍 ${c} <br> 🌍 ${s} <br> 🔀 ${t}`;
+      document.getElementById('result').innerHTML = result;
+    }
+  </script>
+</body>
+</html>
